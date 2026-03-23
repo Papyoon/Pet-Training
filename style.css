@@ -1,0 +1,321 @@
+/* --- VARIAVEIS E RESET --- */
+:root {
+    --primary: #2c3e50; /* Azul Profundo */
+    --accent: #e67e22;  /* Laranja Vibrante */
+    --white: #ffffff;
+    --bg-light: #f9f9f9;
+    --text-color: #333;
+    --header-height: 80px;
+    --footer-bg: #1a252f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    padding-top: var(--header-height);
+    background-color: var(--bg-light);
+    color: var(--text-color);
+    line-height: 1.6;
+    overflow-x: hidden;
+    display: flex; flex-direction: column; min-height: 100vh;
+}
+
+/* --- HEADER FIXO --- */
+header {
+    position: fixed; top: 0; left: 0; width: 100%; height: var(--header-height);
+    background: rgba(44, 62, 80, 0.95); backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); z-index: 1000; transition: all 0.3s ease;
+}
+.header-container {
+    max-width: 1200px; margin: 0 auto; padding: 0 20px;
+    display: flex; justify-content: space-between; align-items: center; height: 100%;
+}
+.logo-link img {
+    height: 50px; width: auto; border-radius: 50%; border: 2px solid var(--accent);
+    transition: transform 0.4s;
+}
+.logo-link:hover img { transform: rotate(5deg) scale(1.1); }
+nav ul { list-style: none; display: flex; gap: 25px; }
+nav a { text-decoration: none; color: var(--white); font-weight: 600; padding: 5px 0; transition: color 0.3s; position: relative; }
+nav a:hover { color: var(--accent); }
+nav a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--accent); transition: width 0.3s ease; }
+nav a:hover::after { width: 100%; }
+
+/* --- HERO --- */
+.hero {
+    height: calc(100vh - var(--header-height));
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1950&q=80');
+    background-size: cover; background-position: center;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; color: white;
+}
+.hero h1 { font-size: 3.5rem; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+
+/* --- CONTEUDO GERAL --- */
+main { flex: 1; }
+.container { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+h1.page-title { text-align: center; color: var(--primary); margin-bottom: 40px; border-bottom: 3px solid var(--accent); display: inline-block; padding-bottom: 10px; }
+
+/* --- CARDS E GRID (PREÇÁRIO) --- */
+.card-grid { display: grid; gap: 30px; grid-template-columns: 1fr; }
+@media (min-width: 768px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+.card {
+    background: white; padding: 30px; border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid var(--primary); min-width: 0; 
+}
+.card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); border-color: var(--accent); }
+
+/* --- MAPA (LOCALIZAÇÃO) --- */
+.map-section { width: 100%; line-height: 0; box-shadow: 0 4px 10px rgba(0,0,0,0.1); margin-bottom: 0; }
+.map-section iframe { width: 100%; border: 0; height: 500px; }
+
+/* --- REVIEWS --- */
+.reviews-section { background-color: white; padding: 60px 0; margin-top: 40px; border-top: 1px solid #eee; }
+.reviews-section h2 { color: var(--primary); font-size: 2rem; margin-bottom: 10px; text-align: center; }
+.reviews-section p { color: #666; margin-bottom: 40px; text-align: center; }
+.widget-container { min-height: 200px; }
+
+/* --- FOOTER --- */
+footer { background-color: var(--footer-bg); color: #bdc3c7; padding: 60px 0 20px; font-size: 0.9rem; position: relative; z-index: 10; }
+.footer-container { max-width: 1200px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+.footer-col h3 { color: var(--white); font-size: 1.2rem; margin-bottom: 20px; border-bottom: 2px solid var(--accent); display: inline-block; padding-bottom: 5px; }
+.footer-col p { margin-bottom: 15px; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a { color: #bdc3c7; text-decoration: none; transition: color 0.3s; }
+.footer-col ul li a:hover { color: var(--accent); padding-left: 5px; }
+.social-links { display: flex; gap: 15px; margin-top: 20px; }
+.social-links a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(255,255,255,0.1); color: var(--white); border-radius: 50%; text-decoration: none; transition: background 0.3s, transform 0.3s; }
+.social-links a:hover { background: var(--accent); transform: translateY(-3px); }
+.footer-bottom { text-align: center; margin-top: 50px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+
+/* --- SIDEBAR & BACK TO TOP --- */
+.sticky-social-sidebar { position: fixed; top: 50%; left: 20px; transform: translateY(-50%); display: flex; flex-direction: column; gap: 15px; z-index: 1000; }
+.sticky-social-sidebar a { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background-color: var(--primary); color: var(--white); border-radius: 50%; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); font-size: 1.2rem; text-decoration: none; transition: all 0.3s ease; }
+.sticky-social-sidebar a:hover { background-color: var(--accent); transform: scale(1.1); width: 50px; }
+
+#backToTop { position: fixed; bottom: 30px; right: 30px; background: var(--accent); color: white; border: none; width: 50px; height: 50px; border-radius: 50%; cursor: pointer; font-size: 24px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); opacity: 0; pointer-events: none; transition: all 0.4s ease; transform: translateY(20px); z-index: 1001; }
+#backToTop.active { opacity: 1; pointer-events: all; transform: translateY(0); }
+#backToTop:hover { background: #d35400; transform: scale(1.1); }
+
+/* --- ANIMAÇÃO REVEAL --- */
+.reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+.reveal.active { opacity: 1; transform: translateY(0); }
+
+
+/* ==========================================================================
+   HOMEPAGE (ZIG-ZAG & SLIDER) - DESIGN ATUALIZADO
+   ========================================================================== */
+
+.services-detailed {
+    display: flex; flex-direction: column; gap: 100px; /* Mais espaço entre secções */
+}
+
+.service-row {
+    display: flex; align-items: center; gap: 60px;
+    background: white; 
+    padding: 60px; /* Aumentado para dar mais altura vertical ao texto e caixa */
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+}
+
+.service-row.reverse { flex-direction: row-reverse; }
+
+.service-text { flex: 1; }
+.service-text h2 { font-size: 2.2rem; color: var(--primary); margin-bottom: 20px; }
+.service-text p.intro { font-size: 1.2rem; color: var(--accent); font-weight: bold; margin-bottom: 15px; }
+.service-text p { margin-bottom: 15px; color: #555; text-align: justify; }
+
+.check-list { list-style: none; margin: 25px 0; }
+.check-list li { margin-bottom: 10px; font-weight: 600; color: var(--primary); }
+.check-list li i { color: green; margin-right: 10px; }
+
+.btn-text { color: var(--accent); font-weight: bold; text-decoration: none; font-size: 1.1rem; transition: margin 0.3s; }
+.btn-text:hover { margin-left: 5px; color: #d35400; }
+
+/* SLIDER MAIOR */
+.service-slider {
+    flex: 1; position: relative; overflow: hidden;
+    border-radius: 15px;
+    height: 450px; /* Aumentado de 350px para 450px para ficar maior na vertical */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.slides { width: 100%; height: 100%; position: relative; }
+.slides img { width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.8s ease-in-out; }
+.slides img.active { opacity: 1; }
+
+/* BOLINHAS (DOTS) COM BORDA AZUL */
+.slider-nav {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 12px; z-index: 10;
+}
+
+.dot {
+    width: 14px; height: 14px;
+    border-radius: 50%; cursor: pointer; 
+    transition: all 0.3s ease;
+    
+    /* Configuração da Borda Azul */
+    background-color: transparent; /* Fundo transparente quando inativo */
+    border: 2px solid var(--primary); /* Borda azul sempre visível */
+}
+
+/* Estado Ativo ou Hover */
+.dot.active, .dot:hover {
+    background-color: var(--primary); /* Preenche de azul quando ativo */
+    transform: scale(1.2);
+}
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 900px) {
+    .service-row, .service-row.reverse { flex-direction: column; text-align: center; gap: 30px; padding: 30px; }
+    .service-slider { width: 100%; height: 300px; } /* Ajuste mobile */
+    .hero h1 { font-size: 2rem; }
+    .header-container { flex-direction: column; justify-content: center; gap: 10px; }
+}
+
+@media (max-width: 768px) {
+    .sticky-social-sidebar { display: none; }
+    .map-section iframe { height: 350px; }
+}
+
+/* --- BOTÃO FLUTUANTE WHATSAPP (ESTILO CÁPSULA COM TEXTO) --- */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 2000;
+    
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px; /* Bordas totalmente redondas */
+    padding: 12px 25px; /* Espaço interno para o texto respirar */
+    
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espaço entre o ícone e o texto */
+    
+    text-decoration: none;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    
+    /* Tipografia do Texto */
+    font-weight: bold;
+    font-size: 16px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.whatsapp-float i {
+    font-size: 24px; /* Tamanho do ícone do WhatsApp */
+}
+
+.whatsapp-float:hover {
+    background-color: #128c7e;
+    transform: scale(1.05);
+    box-shadow: 2px 5px 15px rgba(0,0,0,0.3);
+}
+
+/* Em telemóveis muito pequenos, podemos diminuir um pouco o texto */
+@media (max-width: 480px) {
+    .whatsapp-float {
+        padding: 10px 20px;
+        font-size: 14px;
+        bottom: 20px;
+        left: 20px;
+    }
+    .whatsapp-float i {
+        font-size: 20px;
+    }
+}
+
+/* --- ESTILOS DO GOOGLE FORM --- */
+.google-form-container {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden; /* Garante que o iframe não sai fora das bordas */
+}
+
+/* --- BOTÃO DE DESTAQUE NO MENU (Nav Button) --- */
+/* Isto transforma o link simples "Agendar" num botão laranja no menu */
+nav a.nav-btn {
+    background-color: var(--accent);
+    padding: 8px 20px;
+    border-radius: 50px;
+    color: white !important; /* Força a cor branca */
+    transition: all 0.3s ease;
+}
+
+nav a.nav-btn:hover {
+    background-color: #d35400;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(230, 126, 34, 0.4);
+}
+
+/* Remove a linha de baixo animada apenas para este botão */
+nav a.nav-btn::after {
+    display: none;
+}
+
+/* ==============================================
+   ATUALIZAÇÃO: HEADER COM BANDEIRAS
+   ============================================== */
+
+/* Ajuste do Container Principal */
+.header-container {
+    max-width: 1200px; 
+    margin: 0 auto; 
+    padding: 0 20px;
+    display: flex; 
+    justify-content: space-between; /* Logo+Flags à esq, Menu à dir */
+    align-items: center;
+    height: 100%;
+}
+
+/* Nova Área que agrupa Logo e Bandeiras */
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espaço entre o logo e as bandeiras */
+}
+
+/* Ajuste das Bandeiras (GTranslate) */
+.gtranslate_wrapper {
+    display: flex;
+    gap: 5px; /* Espaço entre cada bandeira */
+}
+
+.gtranslate_wrapper img {
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    border-radius: 2px; /* Cantos ligeiramente arredondados */
+}
+
+.gtranslate_wrapper img:hover {
+    transform: scale(1.2); /* Aumenta ao passar o rato */
+}
+
+/* --- AJUSTE PARA TELEMÓVEL --- */
+@media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        height: auto; /* Permite crescer */
+    }
+    
+    .logo-area {
+        flex-direction: row; /* Mantém logo e flags lado a lado */
+        justify-content: center;
+        width: 100%;
+    }
+    
+    /* Esconde o menu se necessário ou ajusta margens */
+    nav { margin-top: 5px; }
+}

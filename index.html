@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGIL PET | Página Principal</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+        <div class="header-container">
+            
+            <div class="logo-area">
+                <a href="index.html" class="logo-link">
+                    <img src="agilpetIcon.jpg" alt="Agil Pet Logo">
+                </a>
+                
+                <div class="gtranslate_wrapper"></div>
+
+<script>
+    window.gtranslateSettings = {
+        "default_language": "pt",
+        "detect_browser_language": false,
+        "languages": ["pt", "en", "fr", "de"],
+        "wrapper_selector": ".gtranslate_wrapper",
+        "flag_size": 24,
+        "alt_flags": {"en": "usa"} /* REMOVIDA a parte do "pt":"portugal" que causava o erro */
+    }
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/flags.js" defer></script>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="precario.html">Preçário</a></li>
+                    <li><a href="localizacao.html">Localização</a></li>
+                    <li><a href="agendar.html" class="nav-btn">Agendar <i class="fas fa-paw"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero reveal">
+            <div>
+                <h1>Bem-vindo à AGIL PET</h1>
+                <p style="font-size: 1.2rem;">Treino Canino com Amor e Ciência.</p>
+            </div>
+        </section>
+
+        <section class="container services-detailed">
+            
+            <div class="service-row reveal">
+                <div class="service-text">
+                    <h2><i class="fas fa-dog" style="color:var(--accent)"></i> Treino de Obediência</h2>
+                    <p class="intro">Construa uma comunicação infalível com o seu cão.</p>
+                    <p>O nosso programa de obediência não é apenas sobre "sentar" e "ficar". É sobre criar uma linguagem comum entre si e o seu companheiro de quatro patas.</p>
+                    <p>Trabalhamos comandos essenciais para a segurança do dia-a-dia, como a chamada fiável, caminhar sem puxar a trela e o controlo de impulsos.</p>
+                    <ul class="check-list">
+                        <li><i class="fas fa-check"></i> Chamada infalível</li>
+                        <li><i class="fas fa-check"></i> Passeios relaxados</li>
+                        <li><i class="fas fa-check"></i> Sociabilização correta</li>
+                    </ul>
+                    <a href="precario.html" class="btn-text">Ver Preços <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-slider" id="slider-1">
+                    <div class="slides">
+                        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=800&q=80" class="active">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80">
+                        <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=800&q=80">
+                    </div>
+                    <div class="slider-nav">
+                        <span class="dot active" onclick="changeSlide(1, 0)"></span>
+                        <span class="dot" onclick="changeSlide(1, 1)"></span>
+                        <span class="dot" onclick="changeSlide(1, 2)"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-row reverse reveal">
+                <div class="service-text">
+                    <h2><i class="fas fa-trophy" style="color:var(--accent)"></i> Agility & Desporto</h2>
+                    <p class="intro">Energia, Diversão e Trabalho de Equipa.</p>
+                    <p>O seu cão tem energia para dar e vender? O Agility é a solução perfeita. Esta modalidade desportiva fortalece o vínculo, melhora a condição física e oferece um desafio mental incrível.</p>
+                    <p>Dispomos de uma pista completa com obstáculos de competição, onde ensinamos desde a iniciação até ao nível avançado.</p>
+                    <ul class="check-list">
+                        <li><i class="fas fa-check"></i> Gasto de energia física e mental</li>
+                        <li><i class="fas fa-check"></i> Aumento da confiança do cão</li>
+                        <li><i class="fas fa-check"></i> Diversão garantida</li>
+                    </ul>
+                    <a href="precario.html" class="btn-text">Ver Preços <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-slider" id="slider-2">
+                    <div class="slides">
+                        <img src="https://images.unsplash.com/photo-1615266895738-11f1371cd7e5?auto=format&fit=crop&w=800&q=80" class="active">
+                        <img src="https://images.unsplash.com/photo-1535930749574-1399327ce78f?auto=format&fit=crop&w=800&q=80">
+                        <img src="https://images.unsplash.com/photo-1629957655360-5a97f641215b?auto=format&fit=crop&w=800&q=80">
+                    </div>
+                    <div class="slider-nav">
+                        <span class="dot active" onclick="changeSlide(2, 0)"></span>
+                        <span class="dot" onclick="changeSlide(2, 1)"></span>
+                        <span class="dot" onclick="changeSlide(2, 2)"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="service-row reveal">
+                <div class="service-text">
+                    <h2><i class="fas fa-brain" style="color:var(--accent)"></i> Resolução de Problemas</h2>
+                    <p class="intro">Recupere a tranquilidade em casa.</p>
+                    <p>Lidar com reatividade, ansiedade de separação ou agressividade pode ser exaustivo. Na Agil Pet, entendemos que por trás de um "mau comportamento" existe uma emoção não gerida.</p>
+                    <p>Realizamos uma avaliação comportamental profunda para identificar a raiz do problema e desenhamos um plano específico para a sua família.</p>
+                    <ul class="check-list">
+                        <li><i class="fas fa-check"></i> Reatividade a cães ou pessoas</li>
+                        <li><i class="fas fa-check"></i> Ansiedade de separação</li>
+                        <li><i class="fas fa-check"></i> Medos e Fobias</li>
+                    </ul>
+                    <a href="precario.html" class="btn-text">Ver Preços <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-slider" id="slider-3">
+                    <div class="slides">
+                        <img src="https://images.unsplash.com/photo-1529429617124-95b109e86bb8?auto=format&fit=crop&w=800&q=80" class="active">
+                        <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=80">
+                    </div>
+                    <div class="slider-nav">
+                        <span class="dot active" onclick="changeSlide(3, 0)"></span>
+                        <span class="dot" onclick="changeSlide(3, 1)"></span>
+                        <span class="dot" onclick="changeSlide(3, 2)"></span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="reviews-section reveal">
+            <div class="container">
+                <h2 class="section-title">O que dizem os nossos clientes</h2>
+                <p>Avaliações reais da <strong>Academia Canina</strong> no Google</p>
+
+                <div class="widget-container">
+                    <script src="https://elfsightcdn.com/platform.js" async></script>
+                    <div class="elfsight-app-7cf35e0e-5e89-42c5-86dc-b86fd0b71721" data-elfsight-app-lazy></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Agil Pet</h3>
+                <p>Academia Canina dedicada ao reforço positivo e à construção de laços fortes entre cães e donos.</p>
+                <div class="social-links">
+                    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+
+<a href="https://www.instagram.com/agil_pet/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+
+<a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="precario.html">Preçário</a></li>
+                    <li><a href="localizacao.html">Localização</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Contactos</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Rua do Cabouço, Arruda dos Vinhos</p>
+                <p><i class="fas fa-phone"></i> +351 910 000 000</p>
+                <p><i class="fas fa-envelope"></i> geral@agilpet.pt</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Agil Pet - Academia Canina. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <button id="backToTop" title="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
+    <script src="script.js"></script>
+
+    <a href="https://wa.me/351910000000?text=Olá!%20Visitei%20o%20vosso%20site%20e%20gostaria%20de%20saber%20mais." 
+       class="whatsapp-float" 
+       target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span>Fale Connosco</span>
+    </a>
+</body>
+</html>

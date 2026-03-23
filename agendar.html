@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGIL PET | Agendar Avaliação</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .warning-box {
+            display: none; /* Começa escondido */
+            background-color: #d4edda; /* Verde claro sucesso */
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .warning-box h3 { margin-bottom: 10px; color: #2c3e50; }
+        .warning-text { color: #856404; background-color: #fff3cd; padding: 10px; border-radius: 5px; border: 1px solid #ffeeba; margin-top: 10px; font-weight: bold; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            
+            <div class="logo-area">
+                <a href="index.html" class="logo-link">
+                    <img src="agilpetIcon.jpg" alt="Agil Pet Logo">
+                </a>
+                
+                <div class="gtranslate_wrapper"></div>
+                
+                <script>
+    window.gtranslateSettings = {
+        "default_language": "pt",
+        "detect_browser_language": false,
+        "languages": ["pt", "en", "fr", "de"],
+        "wrapper_selector": ".gtranslate_wrapper",
+        "flag_size": 24,
+        "alt_flags": {"en": "usa"} /* REMOVIDA a parte do "pt":"portugal" que causava o erro */
+    }
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/flags.js" defer></script>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="precario.html">Preçário</a></li>
+                    <li><a href="localizacao.html">Localização</a></li>
+                    <li><a href="agendar.html" class="nav-btn">Agendar <i class="fas fa-paw"></i></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="reveal">
+        <div class="container" style="max-width: 800px;">
+            <center>
+                <h1 class="page-title">Ficha de Pré-Avaliação</h1>
+                <p style="margin-bottom: 30px; font-size: 1.1rem; color: #555;">
+                    Preencha este formulário para conhecermos melhor o seu cão. 
+                    Responderemos em menos de 24h.
+                </p>
+            </center>
+
+            <div id="form-feedback" class="warning-box">
+                <h3><i class="fas fa-check-circle" style="color:green"></i> Pedido Recebido com Sucesso!</h3>
+                <p>Agradecemos o seu contacto. A nossa equipa irá analisar o perfil do seu cão em breve.</p>
+                
+                <div class="warning-text">
+                    <i class="fas fa-exclamation-triangle"></i> IMPORTANTE: <br>
+                    Por favor, não preencha o formulário novamente. <br>
+                    O envio de múltiplos pedidos coloca o seu processo no fim da fila e aumentará o tempo de resposta.
+                </div>
+            </div>
+
+            <div class="google-form-container">
+                <iframe 
+                    id="gform"
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSe_bGmssIzwNOeeRw0tv03O6nNuUW4QvI5plbD4OQuLFY4jpA/viewform?embedded=true" 
+                    width="100%" 
+                    height="2022" 
+                    frameborder="0" 
+                    marginheight="0" 
+                    marginwidth="0"
+                    onload="handleFormSubmit()">
+                    A carregar…
+                </iframe>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Agil Pet</h3>
+                <p>Academia Canina dedicada ao reforço positivo.</p>
+                <div class="social-links">
+                    <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/agil_pet/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Links Úteis</h3>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li><a href="precario.html">Preçário</a></li>
+                    <li><a href="localizacao.html">Localização</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contactos</h3>
+                <p><i class="fas fa-map-marker-alt"></i> Rua do Cabouço, Arruda dos Vinhos</p>
+                <p><i class="fas fa-phone"></i> +351 910 000 000</p>
+                <p><i class="fas fa-envelope"></i> geral@agilpet.pt</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Agil Pet - Academia Canina.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/351910000000?text=Gostaria%20de%20agendar%20uma%20avaliação." 
+       class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span>Fale Connosco</span>
+    </a>
+
+    <button id="backToTop" title="Voltar ao topo"><i class="fas fa-arrow-up"></i></button>
+    
+    <script src="script.js"></script>
+
+    <script>
+        var formLoads = 0;
+
+        function handleFormSubmit() {
+            // Incrementa cada vez que o iframe carrega
+            formLoads++;
+
+            // Se carregou mais de uma vez (a primeira é quando abre a página, a segunda é o envio)
+            if (formLoads > 1) {
+                
+                // 1. Mostrar a mensagem de aviso
+                var feedbackBox = document.getElementById('form-feedback');
+                feedbackBox.style.display = 'block';
+
+                // 2. Fazer scroll suave até à mensagem para o cliente ver
+                feedbackBox.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'center' // Tenta colocar a mensagem no meio do ecrã
+                });
+            }
+        }
+    </script>
+</body>
+</html>
